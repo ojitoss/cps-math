@@ -11,7 +11,11 @@ const Formula: React.FC<Props> = ({ max, min })=> {
   const [allowClick, setAllowClick] = useState(true)
   const [random, setRandom] = useState(0)
 
-    useEffect(()=> {
+  const expected = random + 10
+  const recived = 10 + CPS
+  const diff = expected - recived
+
+  useEffect(()=> {
     const r = Math.floor(Math.random() * (max - min + 1)) + min
     setRandom(r)
   }, [])
@@ -62,7 +66,9 @@ const Formula: React.FC<Props> = ({ max, min })=> {
         x
       </button>
       {CPS} <br />
-      {allowClick ? 'true' : 'false'}
+      {allowClick ? '' : 
+        diff === 0 ? 'You get exaclty' : <span>You pass the {expected} for {diff}</span>
+      }
     </>
   )
 }
