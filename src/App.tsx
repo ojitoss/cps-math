@@ -29,7 +29,7 @@ function App() {
       <h2>Max CPS</h2>
       <input type="number" min={3} defaultValue={10} onInput={e => setMaxCPS(e.currentTarget.valueAsNumber)} />
       <h2>Min CPS</h2>
-      <input type="number" min={1} defaultValue={3} onInput={e => setMaxCPS(e.currentTarget.valueAsNumber)} />
+      <input type="number" min={1} defaultValue={3} onInput={e => setMinCPS(e.currentTarget.valueAsNumber)} />
       Range: {minCPS}..{maxCPS} <br />
 
       {random}
