@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react'
 
-function App() {
-  const [maxCPS, setMaxCPS] = useState(10)
-  const [minCPS, setMinCPS] = useState(3)
+interface Props {
+  min: number,
+  max: number
+}
+
+const Formula: React.FC<Props> = ({ max, min })=> {
   const [CPS, setCPS] = useState(0)
   const [runTimeout, setRunTimeout] = useState(false)
   const [allowClick, setAllowClick] = useState(true)
   const [random, setRandom] = useState(0)
 
-  useEffect(()=> {
-    const r = Math.floor(Math.random() * (maxCPS - minCPS + 1)) + minCPS
+    useEffect(()=> {
+    const r = Math.floor(Math.random() * (max - min + 1)) + min
     setRandom(r)
   }, [])
 
@@ -25,13 +28,6 @@ function App() {
 
   return (
     <>
-      <h1>CPS Math</h1>
-      <h2>Max CPS</h2>
-      <input type="number" min={3} defaultValue={10} onInput={e => setMaxCPS(e.currentTarget.valueAsNumber)} />
-      <h2>Min CPS</h2>
-      <input type="number" min={1} defaultValue={3} onInput={e => setMinCPS(e.currentTarget.valueAsNumber)} />
-      Range: {minCPS}..{maxCPS} <br />
-
       {random}
 
       <div
@@ -67,6 +63,39 @@ function App() {
       </button>
       {CPS} <br />
       {allowClick ? 'true' : 'false'}
+    </>
+  )
+}
+
+function App() {
+  const [maxCPS, setMaxCPS] = useState(10)
+  const [minCPS, setMinCPS] = useState(3)
+  const [renderFormula, setRenderFormula] = useState(false)
+
+  return (
+    <>
+      <h1>CPS Math</h1>
+      <h2>Max CPS</h2>
+      <input type="number" min={3} defaultValue={10} onInput={e => setMaxCPS(e.currentTarget.valueAsNumber)} />
+      <h2>Min CPS</h2>
+      <input type="number" min={1} defaultValue={3} onInput={e => setMinCPS(e.currentTarget.valueAsNumber)} />
+      Range: {minCPS}..{maxCPS} <br />
+
+      {
+        !renderFormula
+        ? <button 
+            style={{
+              background: '#307e9c', 
+              border: 'none', 
+              fontSize: 30,
+              padding: 10
+            }}
+            onClick={()=> setRenderFormula(true)}
+          >
+            Render Formula
+          </button>
+        : <Formula min={minCPS} max={maxCPS} />
+      }
     </>
   )
 }
