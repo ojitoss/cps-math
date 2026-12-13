@@ -75,25 +75,27 @@ function App() {
   return (
     <>
       <h1>CPS Math</h1>
-      <h2>Max CPS</h2>
-      <input type="number" min={3} defaultValue={10} onInput={e => setMaxCPS(e.currentTarget.valueAsNumber)} />
-      <h2>Min CPS</h2>
-      <input type="number" min={1} defaultValue={3} onInput={e => setMinCPS(e.currentTarget.valueAsNumber)} />
-      Range: {minCPS}..{maxCPS} <br />
-
       {
         !renderFormula
-        ? <button 
-            style={{
-              background: '#307e9c', 
-              border: 'none', 
-              fontSize: 30,
-              padding: 10
-            }}
-            onClick={()=> setRenderFormula(true)}
-          >
-            Render Formula
-          </button>
+        ? <>
+            <h2>Max CPS</h2>
+            <input type="number" min={3} defaultValue={10} onInput={e => setMaxCPS(e.currentTarget.valueAsNumber)} />
+            <h2>Min CPS</h2>
+            <input type="number" min={1} defaultValue={3} onInput={e => setMinCPS(e.currentTarget.valueAsNumber)} />
+            Range: {minCPS}..{maxCPS} <br />
+            
+            <button 
+              style={{
+                background: '#307e9c', 
+                border: 'none', 
+                fontSize: 30,
+                padding: 10
+              }}
+              onClick={()=> setRenderFormula(true)}
+            >
+              Render Formula
+            </button>
+          </>
         : <Formula min={minCPS} max={maxCPS} />
       }
     </>
